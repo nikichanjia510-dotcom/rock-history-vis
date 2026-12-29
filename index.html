@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>391 张唱片里的摇滚半世纪（1955–1999）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ==================== PUDDING EDITORIAL TOP BAR ==================== -->
+  <header class="pudding-bar" id="topBar">
+    <div class="pb-inner">
+      <a href="#top" class="pb-brand">
+        <span class="pb-dot"></span>
+        <span>THE ROCK ESSAY</span>
+        <span class="pb-sep">/</span>
+        <span class="pb-sub">1955–1999 · 391 LPs</span>
+      </a>
+      <nav class="pb-nav" aria-label="篇章跳转">
+        <a href="#scrolly">01 图谱叙事</a>
+        <a href="#subculture">02 文化脉络</a>
+        <a href="#labs">03 交互图表</a>
+        <a href="#sandbox">04 完整目录</a>
+      </nav>
+      <div class="pb-actions">
+        <button class="pb-pill" id="randomVinylBtn" title="随机抽一张黑胶放上唱机">🎲 随机落针</button>
+        <button class="pb-pill" id="ampToggle" aria-pressed="false" title="开启 Web Audio 电吉他和弦音效">
+          <span class="pb-led" id="ampLed"></span>
+          <span>音箱 <strong id="ampStateText">关</strong></span>
+        </button>
+      </div>
+    </div>
+    <div class="pb-progress" id="readProgress"></div>
+  </header>
+
+  <!-- ==================== OPENING MASTHEAD ==================== -->
+  <section class="essay-intro" id="top">
+    <div class="intro-bg-collage" id="introCollage" aria-hidden="true"></div>
+    <div class="intro-card">
+      <div class="intro-kicker">1955–1999 · 391 ALBUMS</div>
+      <h1 class="intro-title">
+        <span>391 张唱片</span>里的<br />
+        20 世纪摇滚乐
+      </h1>
+      <p class="intro-dek">
+        基于《滚石》2003、2012、2020 三版“史上最伟大 500 张专辑”与 FiveThirtyEight 经典摇滚电台播控数据，整理出 1955–1999 年间 391 张摇滚专辑。向下滚动，按年代、流派、城市、商业表现与性别重排这些唱片。
+      </p>
+      <div class="intro-byline">
+        <span>数据来源：The Pudding × Rolling Stone 500 (2003 / 2012 / 2020) · FiveThirtyEight (25 家电台)</span>
+        <span class="byline-sep">·</span>
+        <span>全部 391 张专辑封面支持悬停预览与点击查阅详情</span>
+      </div>
+      <div class="intro-cta-row">
+        <a href="#scrolly" class="pudding-btn primary">开始阅读 ↓</a>
+        <a href="#sandbox" class="pudding-btn ghost">浏览全部 391 张目录</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT I: FULL-VIEWPORT STICKY SCROLLYTELLING ==================== -->
+  <section class="scrolly-section" id="scrolly" aria-label="391 张摇滚专辑滚动视觉叙事">
+    <!-- Sticky Full-Viewport 391-Cover Stage -->
+    <div class="scrolly-sticky" id="scrollySticky">
+      <div class="stage-hud">
+        <div class="hud-left">
+          <span class="hud-step-badge" id="hudStepBadge">SCENE 01 / 08</span>
+          <span class="hud-scene-title" id="hudSceneTitle">391 张 20 世纪摇滚殿堂全集</span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-tip">悬停任意封面预览 · 点击直接放上黑胶唱机</span>
+          <div class="hud-dots" id="hudDots" aria-label="场景进度指示"></div>
+        </div>
+      </div>
+
+      <!-- Background SVG axes & tinted bands (behind tiles) -->
+      <svg class="stage-svg" id="stageSvg" aria-hidden="true"></svg>
+
+      <!-- 391 GPU-choreographed Real Album Cover Tiles -->
+      <div class="stage-tiles" id="stageTiles"></div>
+
+      <!-- Foreground SVG Pudding callout pills & curved arrows (always crisp above tiles) -->
+      <svg class="stage-svg stage-svg-fg" id="stageSvgFg" aria-hidden="true"></svg>
+    </div>
+
+    <!-- Scrolling Floating Pudding Editorial Story Cards (Left Rail) -->
+    <div class="scrolly-steps" id="scrollySteps">
+
+      <article class="story-step is-active" data-scene="spiral">
+        <div class="step-card">
+          <div class="step-num">01 / 总览</div>
+          <h2>391 张摇滚专辑</h2>
+          <p>
+            1955 至 1999 年间，《滚石》三版 500 强共收录 585 张该时期专辑，其中 <strong>391 张（66.8%）</strong> 为摇滚乐，涉及 <strong>200 支乐队与音乐人</strong>。
+          </p>
+          <p class="step-sub">
+            右侧画布中的每一个方块均对应一张真实专辑封面，悬停可查看简介，点击可打开唱机档案。
+          </p>
+        </div>
+      </article>
+
+      <article class="story-step" data-scene="timeline">
+        <div class="step-card">
+          <div class="step-num">02 / 年代</div>
+          <h2>1970 年产量峰值</h2>
+          <p>
+            按发行年份堆叠全部 391 张专辑，高点出现在 <strong>1970 年</strong>——单年共有 <strong>25 张</strong>摇滚专辑入选，为 20 世纪最高纪录。
+          </p>
+          <p class="step-sub">
+            1965 至 1984 年间，摇滚在同期榜单中的占比维持在 <strong>70.5%–85.1%</strong>；1995–1999 年受嘻哈等类型上升影响，回落至 42.6%。
+          </p>
+        </div>
+      </article>
+
+      <article class="story-step" data-scene="genres">
+        <div class="step-card">
+          <div class="step-num">03 / 流派</div>
+          <h2>五条流派的更替</h2>
+          <p>
+            按子流派拆分后，各时期的主导风格依次交替：
+          </p>
+          <p class="legend-prose">
+            50–60 年代集中在 <mark class="mk-roots">早期/蓝调</mark> 与 <mark class="mk-classic">经典/迷幻/民谣</mark>；70 年代 <mark class="mk-hard">硬摇滚/金属</mark> 上升；70 年代末至 80 年代 <mark class="mk-punk">朋克/后朋克</mark> 成为主力；90 年代重心转向 <mark class="mk-alt">另类/英伦</mark>。
+          </p>
+        </div>
+      </article>
+
+      <article class="story-step" data-scene="cities">
+        <div class="step-card">
+          <div class="step-num">04 / 城市</div>
+          <h2>伦敦与英美版图</h2>
+          <p>
+            按国家统计，美国占 <strong>216 张（55.2%）</strong>，英国占 <strong>149 张（38.1%）</strong>，英美合计 <strong>93.4%</strong>。
+          </p>
+          <p class="step-sub">
+            细分至发源城市，<strong>伦敦</strong>以 <strong>95 张（41 支乐队）</strong> 居首位，占总量的 24.3%，高于洛杉矶（59 张）与纽约（41 张）。
+          </p>
+        </div>
+      </article>
+
+      <article class="story-step" data-scene="cult">
+        <div class="step-card">
+          <div class="step-num">05 / 地下</div>
+          <h2>37 张低销量高评价专辑</h2>
+          <p>
+            筛选当年在 Billboard 200 表现平平甚至未上榜、但历史排名靠前的作品，共得到 <mark class="mk-crimson">37 张地下经典</mark>。
+          </p>
+          <p class="step-sub">
+            例如《The Velvet Underground &amp; Nico》当年最高仅排 <strong>#171</strong>，历史排名达 <strong>#23</strong>；My Bloody Valentine《Loveless》未进 Billboard 200，位列 <strong>#73</strong>。
+          </p>
+        </div>
+      </article>
+
+      <article class="story-step" data-scene="monolith">
+        <div class="step-card">
+          <div class="step-num">06 / 主流</div>
+          <h2>62 张长销专辑</h2>
+          <p>
+            另一端是兼顾口碑与商业成绩的 <mark class="mk-gold">62 张主流代表作</mark>。
+          </p>
+          <p class="step-sub">
+            Pink Floyd《The Dark Side of the Moon》在 Billboard 200 停留 <strong>741 周</strong>，Carole King《Tapestry》<strong>302 周</strong>，Nirvana《Nevermind》<strong>252 周</strong>。
+          </p>
+        </div>
+      </article>
+
+      <article class="story-step" data-scene="gender">
+        <div class="step-card">
+          <div class="step-num">07 / 重评</div>
+          <h2>2020 年重评与女性回归</h2>
+          <p>
+            对比 2003 版与 2020 版《滚石》榜单，右侧虚线为排名持平线，上方为上升或新晋，下方为回落或落榜。
+          </p>
+          <p class="step-sub">
+            <mark class="mk-crimson">73 张女性与混合乐队专辑</mark> 占比从 1950s 的 <strong>0%</strong> 升至 1990s 的 <strong>40.7%</strong>；2020 版中女性专辑平均<strong>上升 +42.5 位</strong>（Hole +360、Liz Phair +272），男性专辑平均<strong>下降 -21.2 位</strong>。
+          </p>
+        </div>
+      </article>
+
+      <article class="story-step" data-scene="age">
+        <div class="step-card">
+          <div class="step-num">08 / 年龄</div>
+          <h2>中位创作年龄：26.3 岁</h2>
+          <p>
+            按专辑发行时创作者的平均年龄统计，391 张专辑的分布呈现明显单峰结构。
+          </p>
+          <p class="step-sub">
+            整体中位年龄为 <strong>26.3 岁</strong>（乐队组合 25.8 岁，独唱音乐人 28.0 岁），超过半数专辑创作于 <strong>23–28 岁</strong> 区间。
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== ACT II: FIVE SUBCULTURE WAVES ==================== -->
+  <section class="editorial-band" id="subculture">
+    <div class="band-wrap">
+      <div class="essay-header">
+        <div class="eh-kicker">02 / 亚文化脉络</div>
+        <h2 class="eh-title">五个年代的摇滚文化</h2>
+        <p class="eh-lead">
+          除音乐风格外，各时期的摇滚乐也塑造了对应的青年服饰、唱片封面设计与独立出版物。切换年代可查看代表唱片及文化特征。
+        </p>
+      </div>
+
+      <div class="era-tabs" id="eraTabs" role="tablist"></div>
+      <div class="era-stage" id="eraStage"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT III: TWO PLAYFUL PUDDING INTERACTIVE LABS ==================== -->
+  <section class="editorial-band alt-bg" id="labs">
+    <div class="band-wrap">
+      <div class="essay-header">
+        <div class="eh-kicker">03 / 交互图表</div>
+        <h2 class="eh-title">年代排名与流派流向</h2>
+        <p class="eh-lead">
+          通过时间轴竞速与和弦图查看乐队累计入选数的演变，以及地区、年代与流派之间的对应关系（右上角可导出 2× PNG）。
+        </p>
+      </div>
+
+      <!-- Lab 1: Animated Bar Chart Race -->
+      <div class="lab-card">
+        <div class="lab-top">
+          <div>
+            <span class="lab-tag">D3 BAR CHART RACE</span>
+            <h3>1955–1999 累计上榜数变化</h3>
+            <p class="lab-sub">播放时间轴，观察 The Beatles（11 张）、Bob Dylan（10 张）与 Rolling Stones（10 张）的累计排位变化。</p>
+          </div>
+          <div class="lab-tools">
+            <div class="seg-group" id="raceModeTabs">
+              <button class="seg-btn active" data-mode="artists">按乐队 Top 10</button>
+              <button class="seg-btn" data-mode="subgenres">按五大流派</button>
+            </div>
+            <button class="export-btn" data-export="raceSvg">导出 PNG</button>
+          </div>
+        </div>
+        <div class="race-bar">
+          <button class="pudding-btn primary small" id="racePlayBtn">▶ 播放 1955→1999</button>
+          <button class="pudding-btn ghost small" id="raceResetBtn">↺ 1955</button>
+          <input type="range" id="raceSlider" class="race-slider" min="1955" max="1999" value="1999" />
+          <span class="race-yr" id="raceYrBadge">1999</span>
+        </div>
+        <div class="lab-stage" id="raceStage"></div>
+      </div>
+
+      <!-- Lab 2: Interactive Chord Flow + Radio vs Critics Spotlight -->
+      <div class="lab-card" style="margin-top:36px;">
+        <div class="lab-top">
+          <div>
+            <span class="lab-tag">D3 CHORD DIAGRAM</span>
+            <h3>地区、年代与流派关联</h3>
+            <p class="lab-sub">悬停外圈任意分组，高亮其与五大摇滚流派之间的关联数量。</p>
+          </div>
+          <div class="lab-tools">
+            <div class="seg-group" id="chordModeTabs">
+              <button class="seg-btn active" data-mode="region">地区 ↔ 流派</button>
+              <button class="seg-btn" data-mode="decade">年代 ↔ 流派</button>
+              <button class="seg-btn" data-mode="city">六大名城 ↔ 流派</button>
+            </div>
+            <button class="export-btn" data-export="chordSvg">导出 PNG</button>
+          </div>
+        </div>
+        <div class="chord-grid">
+          <div class="chord-canvas" id="chordStage"></div>
+          <aside class="chord-insights">
+            <div class="ci-block">
+              <span class="ci-num">95 张</span>
+              <h4>伦敦：跨流派中心</h4>
+              <p>从 60s 经典摇滚、70s 朋克到 90s 英伦摇滚，伦敦在各个时期均有稳定产出。</p>
+            </div>
+            <div class="ci-block">
+              <span class="ci-num">1,556 次</span>
+              <h4>电台播放榜首：Led Zeppelin</h4>
+              <p>FiveThirtyEight 25 家经典摇滚电台实测中，Led Zeppelin（1,556）、Van Halen（1,243）与 Pink Floyd（1,044）位列前三。</p>
+            </div>
+            <div class="ci-block">
+              <span class="ci-num">+42.5 位</span>
+              <h4>2020 重评：女性上升明显</h4>
+              <p>2020 版重评中女性专辑平均上升 42.5 位，增幅主要集中在朋克与另类摇滚。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT IV: THE PUDDING SANDBOX ==================== -->
+  <section class="editorial-band sandbox-band" id="sandbox">
+    <div class="band-wrap">
+      <div class="essay-header">
+        <div class="eh-kicker">04 / 完整目录</div>
+        <h2 class="eh-title">检索全部 391 张专辑</h2>
+        <p class="eh-lead">
+          按标签、流派或关键词筛选全部专辑。悬停封套抽出黑胶，点击可查看三版《滚石》排名变化与商业数据。
+        </p>
+      </div>
+
+      <div class="sandbox-controls">
+        <div class="sc-presets" id="cratePresetTabs">
+          <button class="seg-btn active" data-preset="all">全部 391 张</button>
+          <button class="seg-btn" data-preset="underground">地下圣经（37）</button>
+          <button class="seg-btn" data-preset="monolith">全民图腾（62）</button>
+          <button class="seg-btn" data-preset="female">女性 / 混合（73）</button>
+          <button class="seg-btn" data-preset="risers">2020 飙升 +60 位</button>
+        </div>
+
+        <div class="sc-row">
+          <input type="search" id="crateSearch" class="pudding-input" placeholder="试试搜索：Beatles、Nirvana、Pink Floyd、London、Radiohead…" />
+          <select id="crateSubFilter" class="pudding-select" aria-label="按流派筛选">
+            <option value="all">全部五大流派</option>
+            <option value="roots">早期 / 蓝调摇滚</option>
+            <option value="classic">经典 / 迷幻 / 民谣</option>
+            <option value="hard">硬摇滚 / 重金属</option>
+            <option value="punk">朋克 / 后朋克</option>
+            <option value="alt">另类 / 垃圾 / 英伦</option>
+          </select>
+          <select id="crateSort" class="pudding-select" aria-label="排序方式">
+            <option value="bestRank">按历史最高排名</option>
+            <option value="rank2020">按 2020 版排名</option>
+            <option value="riser">按 2003→2020 涨幅最大</option>
+            <option value="billboard">按 Billboard 在榜周数</option>
+            <option value="spotify">按当代 Spotify 热度</option>
+            <option value="yearAsc">按发行年份 1955→1999</option>
+          </select>
+          <span class="crate-count" id="crateCount">391 LPs</span>
+        </div>
+      </div>
+
+      <div class="vinyl-wall" id="vinylWall"></div>
+      <div class="crate-more">
+        <button class="pudding-btn ghost" id="crateMoreBtn">展开更多黑胶唱片 ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="pudding-footer">
+    <div class="band-wrap footer-grid">
+      <div>
+        <h4>方法论与数据说明</h4>
+        <p>
+          主数据源来自 <strong>The Pudding × TidyTuesday</strong> 公开的《滚石》三版史上最伟大 500 张专辑数据集（2003 / 2012 / 2020，共 691 张），经清洗修正原始拼写错漏并补全缺失流派后，提炼出 1955–1999 年 <strong>391 张摇滚经典</strong>与 <strong>200 支乐队起源城市</strong>；辅助数据融合 <strong>FiveThirtyEight</strong> 美国 25 家经典摇滚电台播控实测（1,606 首有效曲目），并匹配 <strong>391 / 391 张官方原版专辑封面</strong>。
+        </p>
+      </div>
+      <div>
+        <h4>可视化叙事与交互架构</h4>
+        <p>
+          灵感源自 <strong>The Pudding</strong> 的「马提尼杯」滚动叙事结构（Scrollytelling + Unit Visualization）：以 391 张真实唱片封面作为活的数据粒子，结合 D3.js v7 动态条形竞赛与交互和弦图、Web Audio API 电吉他和弦与 Hi-Fi 唱机抽屉，完整呈现半个世纪的摇滚文化史。
+        </p>
+      </div>
+    </div>
+    <div class="band-wrap footer-bottom">
+      <span>391 张唱片里的 20 世纪摇滚乐（1955–1999）</span>
+      <span>HTML5 · CSS3 · D3.js v7 · Web Audio API · 100% 真实多源数据</span>
+    </div>
+  </footer>
+
+  <!-- ==================== HI-FI TURNTABLE DECK SLIDE-OVER DRAWER ==================== -->
+  <div class="turntable-backdrop" id="linerSheet" aria-hidden="true">
+    <div class="turntable-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="ts-topbar">
+        <div class="ts-brand-led"><span class="ts-amber-led"></span><span>HI-FI TURNTABLE DECK · 33⅓ RPM</span></div>
+        <button class="ts-close" id="sheetClose">收起唱臂 [ESC]</button>
+      </div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Rich Floating Pudding Hover Tooltip -->
+  <div id="rockTooltip" class="rock-tooltip" role="tooltip"></div>
+
+  <!-- Local Offline Libraries & Cleaned Data -->
+  <script src="./vendor/d3.v7.min.js"></script>
+  <script src="./data/rock_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
